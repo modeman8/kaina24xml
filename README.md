@@ -19,9 +19,9 @@
 - `price` → WooCommerce kaina (`2` skaičiai po kablelio)
 - `condition` → `new`
 - `stock` → likutis (`stock_quantity`, jei nėra: `0`)
-- `ean_code` → `_ean` meta
-- `additional_eans/ean` → `additional_eans` meta (kableliais / kabliataškiais atskirtos reikšmės)
-- `manufacturer_code` → SKU
+- `ean_code` → eksportuojamos prekės arba variacijos `_ean` reikšmė
+- `additional_eans/ean` → `additional_eans` meta (reikšmes galima atskirti kableliu, kabliataškiu arba `|`)
+- `manufacturer_code` → SKU (jei variacija neturi savo SKU, gali būti naudojamas pagrindinės prekės SKU)
 - `manufacturer` → `brand` meta arba `product_brand` taksonomija
 - `model` → `model` meta (fallback: SKU)
 - `image_url` / `additional_images/image` → pagrindinis + galerijos paveikslėliai
@@ -36,3 +36,13 @@
   - `pickup_days`, `pickup_price`
 
 > Jei dalies custom meta nėra, naudojami saugūs numatytieji `working_days` / `price`.
+
+## Kaip patikrinti dviejų spalvų prekės kodus
+
+Tarkime, kad mėlynas ir juodas dėklai turi skirtingus brūkšninius kodus. Abiejų variacijų likutis teigiamas, o SKU įvestas tik prie pagrindinės prekės.
+
+1. Sugeneruotame XML raskite abu `product` elementus pagal variacijų ID. Jų `manufacturer_code` gali sutapti, todėl vien šio lauko neužtenka spalvai atpažinti.
+2. Patikrinkite kiekvieno elemento `title` ir palyginkite `ean_code` su kodu ant tos spalvos dėklo pakuotės. Sukeitus du teisingus EAN, abu kontroliniai skaitmenys vis tiek tiks.
+3. Jei `ean_code` tuščias, patikrinkite būtent tos variacijos `_ean`. Įskiepis į šį lauką nekopijuoja pagrindinės prekės kodo ar pirmosios `additional_eans` reikšmės.
+
+Po pataisymo patikrinkite naujai sugeneruotą XML. Išsaugokite pradinius nulius, jei kodus perkeliate į skaičiuoklę.
